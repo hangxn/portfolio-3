@@ -40,7 +40,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Space",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s,color .35s}
-body.menu-open{overflow:hidden}
+html.menu-open,html.modal-open{overflow:hidden}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -49,7 +49,7 @@ h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
 ::selection{background:var(--lime);color:#161512}
 :focus-visible{outline:2.5px solid var(--cobalt);outline-offset:4px;border-radius:6px}
-[tabindex="-1"]:focus{outline:none!important}
+section[tabindex="-1"]:focus,footer[tabindex="-1"]:focus{outline:none}
 .contact :focus-visible{outline-color:var(--footer-accent)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:16px;top:-70px;z-index:400;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font-weight:700;transition:top .2s}
@@ -227,7 +227,7 @@ html.modal-open .cursor{opacity:0}
    06 · Section umum + Karya
    ========================================================================== */
 .section{padding:clamp(72px,10vw,118px) 0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.sec-head{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
 .sec-head h2{margin-top:12px;font-size:clamp(2.45rem,5.5vw,4.75rem);font-weight:700;line-height:.96;letter-spacing:-.05em}
 .sec-head h2 em,h2 em{font-family:"Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--orange)}
 
@@ -240,8 +240,9 @@ html.modal-open .cursor{opacity:0}
 .filter-list{position:absolute;right:0;top:calc(100% + 10px);min-width:234px;padding:6px;background:var(--card);border:1.5px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.97);transform-origin:100% 0;transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s .22s}
 .filter.open .filter-list{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s}
 .filter-list li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px;border-radius:10px;font-size:.9rem;font-weight:400;cursor:pointer;transition:background .16s,color .16s}
-.filter-list li:hover,.filter-list li:focus-visible{background:var(--paper-2);outline:none}
+.filter-list li:hover,.filter-list li:focus-visible{background:var(--paper-2)}
 .filter-list li[aria-selected="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.filter-list li:focus-visible{outline-offset:-3px}
 .filter-list small{font:400 .65rem/1 "Plex",monospace;letter-spacing:.05em;opacity:.7}
 
 /* Daftar proyek */
@@ -263,7 +264,7 @@ html.modal-open .cursor{opacity:0}
 .hover-preview{position:fixed;left:0;top:0;z-index:60;width:300px;height:190px;border-radius:14px;border:2px solid var(--ink);background:var(--paper-2);box-shadow:8px 8px 0 var(--cobalt);overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s ease;will-change:transform}
 .hover-preview.on{opacity:1}
 .hover-preview img{width:100%;height:100%;object-fit:cover;object-position:top center}
-body.menu-open .hover-preview,html.modal-open .hover-preview{opacity:0}
+html.menu-open .hover-preview,html.modal-open .hover-preview{opacity:0}
 
 /* ==========================================================================
    07 · Profil / timeline
@@ -294,7 +295,7 @@ body.menu-open .hover-preview,html.modal-open .hover-preview{opacity:0}
 .contact .btn{background:var(--footer-fg);color:var(--footer-bg);border-color:var(--footer-fg)}
 .contact .btn.ghost{background:transparent;color:var(--footer-fg)}
 .contact .btn:hover{box-shadow:5px 5px 0 var(--footer-accent)}
-.contact-actions .btn:first-child{white-space:normal;text-align:center;max-width:100%}
+.contact-actions .btn:first-child{display:inline-block;white-space:normal;overflow-wrap:anywhere;text-align:center;max-width:100%}
 .contact-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;font:400 .72rem/1.6 "Plex",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--footer-muted)}
 .contact-meta a{padding-bottom:3px;border-bottom:1px solid var(--footer-line);transition:color .22s,border-color .22s}
 .contact-meta a:hover{color:var(--footer-fg);border-color:var(--footer-accent)}
@@ -306,10 +307,10 @@ body.menu-open .hover-preview,html.modal-open .hover-preview{opacity:0}
    09 · Dock bawah, back-to-top, dialog proyek
    ========================================================================== */
 .dock{position:fixed;left:50%;bottom:16px;z-index:100;display:flex;gap:0;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--dock-bg);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 16px 40px -12px var(--shadow);transform:translateX(-50%);transition:opacity .3s,transform .4s var(--ease)}
-body.menu-open .dock{opacity:0;pointer-events:none;transform:translate(-50%,18px)}
+html.menu-open .dock{opacity:0;pointer-events:none;transform:translate(-50%,18px)}
 .dock a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:-.01em;color:var(--muted);white-space:nowrap;transition:color .3s var(--ease)}
 .dock a:hover{color:var(--ink)}
-.dock a[aria-current="page"]{color:var(--pill-fg)}
+.dock a[aria-current="location"]{color:var(--pill-fg)}
 .dock a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .dock-pill{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:999px;background:var(--pill-bg);transition:transform .45s var(--ease),width .45s var(--ease);will-change:transform,width}
 .dock a:focus-visible{outline-offset:1px}
@@ -317,10 +318,11 @@ body.menu-open .dock{opacity:0;pointer-events:none;transform:translate(-50%,18px
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 .to-top:hover{background:var(--ink);color:var(--paper);transform:translateY(-3px)}
 .to-top svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.menu-open .to-top{opacity:0;pointer-events:none}
+html.menu-open .to-top{opacity:0;pointer-events:none}
 
 /* Dialog proyek */
-dialog.project{width:min(880px,100% - 28px);max-height:min(92svh,900px);margin:auto;padding:18px;border:1.5px solid var(--ink);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:10px 10px 0 var(--orange);overflow-y:auto;overscroll-behavior:contain}
+dialog.project{width:min(880px,calc(100% - 28px));max-height:min(92vh,900px);max-height:min(92svh,900px);margin:auto;padding:18px;border:1.5px solid var(--ink);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:10px 10px 0 var(--orange);overflow-y:auto;overscroll-behavior:contain}
+dialog.project:not([open]){display:none}
 dialog.project::backdrop{background:rgba(12,11,9,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 dialog.project[open]{animation:dialogIn .45s var(--ease) both}
 @keyframes dialogIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
@@ -343,7 +345,7 @@ dialog.project[open]{animation:dialogIn .45s var(--ease) both}
 
 /* Reveal saat scroll */
 html.anim .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-html.anim .reveal.in{opacity:1;transform:none}
+html.anim .reveal.in,html.anim .reveal:focus-within{opacity:1;transform:none}
 
 /* ==========================================================================
    10 · Responsif
@@ -368,7 +370,7 @@ html.anim .reveal.in{opacity:1;transform:none}
   .row-btn{grid-template-columns:38px minmax(0,1fr) 42px;column-gap:12px;padding:20px 2px}
   .row-tag{display:none}
   .row-arrow{width:40px;height:40px;font-size:1.1rem}
-  .row-btn:hover .row-title{transform:translateX(4px)}
+  .row-btn:hover .row-title,.row-btn:focus-visible .row-title{transform:translateX(4px)}
   .timeline li:first-child{padding-top:18px}
 }
 @media (max-width:620px){
@@ -396,8 +398,9 @@ html.anim .reveal.in{opacity:1;transform:none}
   .stats dt{font-size:.59rem}
   .ticker{padding:13px 0}
   .sec-head h2{font-size:clamp(2.3rem,10.6vw,3.1rem)}
-  .filter-btn{padding:11px 16px}
-  .filter-list{left:0;right:auto}
+  .filter{width:100%}
+  .filter-btn{width:100%;justify-content:space-between;padding:11px 16px}
+  .filter-list{left:0;min-width:0}
   .row-title{font-size:clamp(1.65rem,8.4vw,2.2rem);letter-spacing:-.04em}
   .row-btn{grid-template-columns:30px minmax(0,1fr) 38px;padding:18px 0}
   .row-num{font-size:.62rem}

@@ -8,7 +8,6 @@
   const $  = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const html = document.documentElement;
-  const body = document.body;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(pointer: fine) and (hover: hover)');
   const EMAIL = 'bisnis.farhanhgood@gmail.com';
@@ -71,7 +70,7 @@
     if (!dock || !dockPill) return;
     const active = dockLinks.find(a => a.dataset.target === activeSection) || dockLinks[0];
     if (!active) return;
-    const x = active.offsetLeft - dock.clientLeft;
+    const x = active.offsetLeft;
     dockPill.style.width = active.offsetWidth + 'px';
     dockPill.style.transform = `translateX(${x}px)`;
   }
@@ -79,7 +78,7 @@
     if (id === activeSection) return;
     activeSection = id;
     dockLinks.forEach(a => {
-      if (a.dataset.target === id) a.setAttribute('aria-current', 'page');
+      if (a.dataset.target === id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
     movePill();
@@ -99,8 +98,17 @@
     setActive(id);
   }
 
+  function focusSection(target) {
+    if (!target.hasAttribute('tabindex')) {
+      target.setAttribute('tabindex', '-1');
+      target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+    }
+    target.focus({ preventScroll: true });
+  }
+
   /* Anchor click → scroll halus, tutup panel/filter, perbarui URL */
   document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
     const href = a.getAttribute('href');
@@ -113,9 +121,8 @@
     const behavior = reduced.matches ? 'auto' : 'smooth';
     if (target.id === 'atas') window.scrollTo({ top: 0, behavior });
     else target.scrollIntoView({ behavior, block: 'start' });
-    if (history.replaceState) history.replaceState(null, '', href);
-    target.setAttribute('tabindex', '-1');
-    setTimeout(() => target.focus({ preventScroll: true }), reduced.matches ? 0 : 520);
+    if (location.hash !== href) history.pushState(null, '', href);
+    focusSection(target);
   });
 
   /* ----------------------------------------------------------------------
@@ -125,38 +132,33 @@
   const menuBtn = $('#menuBtn');
   const nav = $('#nav');
   let panelOpen = false;
-  let lastFocus = null;
+  const menuBackground = $$('main, footer, .dock, .skip, .to-top, .brand, .nav-links, #themeBtn');
 
   function setPanel(open, restoreFocus = true) {
     if (!panel || !menuBtn) return;
     panelOpen = open;
+    if (open) closeFilter(false);
+    menuBackground.forEach(el => el.toggleAttribute('inert', open));
     if (open) {
-      lastFocus = document.activeElement;
-      panel.inert = false;
       panel.removeAttribute('inert');
       panel.classList.add('open');
       panel.setAttribute('aria-hidden', 'false');
       menuBtn.setAttribute('aria-expanded', 'true');
       menuBtn.setAttribute('aria-label', 'Tutup menu');
-      body.classList.add('menu-open');
+      html.classList.add('menu-open');
       nav.classList.remove('hidden');
-      raf(() => { const first = panel.querySelector('a'); if (first) first.focus({ preventScroll: true }); });
+      panel.scrollTop = 0;
+      $('a', panel).focus({ preventScroll: true });
     } else {
-      if (panel.contains(document.activeElement)) {
-        if (restoreFocus) menuBtn.focus({ preventScroll: true });
-        else document.activeElement.blur();
-      }
+      if (restoreFocus) menuBtn.focus({ preventScroll: true });
+      else if (panel.contains(document.activeElement)) document.activeElement.blur();
       panel.classList.remove('open');
+      panel.setAttribute('inert', '');
       panel.setAttribute('aria-hidden', 'true');
-      panel.inert = true;
       menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.setAttribute('aria-label', 'Buka menu');
-      body.classList.remove('menu-open');
-      if (restoreFocus && lastFocus && typeof lastFocus.focus === 'function' && lastFocus !== menuBtn) {
-        /* fokus kembali ke pemicu sebelumnya */
-        lastFocus.focus({ preventScroll: true });
-      }
-      handleScroll(true);
+      html.classList.remove('menu-open');
+      handleScroll();
     }
   }
   if (menuBtn) menuBtn.addEventListener('click', () => setPanel(!panelOpen));
@@ -165,23 +167,19 @@
     if (!panelOpen) return;
     if (e.key === 'Escape') { e.preventDefault(); setPanel(false); return; }
     if (e.key !== 'Tab') return;
-    const focusables = [menuBtn, ...$$('a', panel)].filter(el => el && el.offsetParent !== null);
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    const inside = panel.contains(document.activeElement);
-    if (e.shiftKey && (document.activeElement === first || !inside)) {
-      e.preventDefault(); last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault(); first.focus();
-    }
+    const focusables = [menuBtn, ...$$('a', panel)];
+    const current = focusables.indexOf(document.activeElement);
+    const step = e.shiftKey ? -1 : 1;
+    const next = current < 0 ? 1 : (current + step + focusables.length) % focusables.length;
+    e.preventDefault();
+    focusables[next].focus();
   });
 
   /* ----------------------------------------------------------------------
      5 · Custom cursor (hanya perangkat bertetikus presisi)
      ---------------------------------------------------------------------- */
-  if (fine.matches) {
-    html.classList.add('has-cursor');
+  let resetCursor = () => {};
+  if (fine.matches && !reduced.matches) {
     const cursor = $('.cursor');
     const ring = cursor ? $('.ring', cursor) : null;
     const dot = cursor ? $('.dot', cursor) : null;
@@ -199,10 +197,11 @@
       const wake = () => { if (!running) { running = true; raf(loop); } };
 
       window.addEventListener('pointermove', e => {
-        if (e.pointerType === 'touch') return;
+        if (e.pointerType !== 'mouse' || reduced.matches || !fine.matches || dialog.open) return;
         mx = e.clientX; my = e.clientY;
         if (!seen) { seen = true; rx = mx; ry = my; }
         cursor.classList.add('visible');
+        html.classList.add('has-cursor');
         const t = e.target.closest ? e.target.closest('[data-cursor]') : null;
         const link = e.target.closest ? e.target.closest('a,button,summary,[role="option"]') : null;
         cursor.classList.toggle('has-label', !!t);
@@ -210,10 +209,21 @@
         if (t) label.textContent = t.dataset.cursor || '';
         wake();
       }, { passive: true });
-      document.addEventListener('pointerleave', () => cursor.classList.remove('visible'));
-      window.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') cursor.classList.add('down'); });
+      resetCursor = () => {
+        html.classList.remove('has-cursor');
+        cursor.classList.remove('visible', 'down');
+        seen = false;
+      };
+      html.addEventListener('pointerleave', resetCursor);
+      window.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse') cursor.classList.add('down');
+        else resetCursor();
+      });
       window.addEventListener('pointerup', () => cursor.classList.remove('down'));
-      window.addEventListener('blur', () => { cursor.classList.remove('visible'); seen = false; });
+      window.addEventListener('pointercancel', resetCursor);
+      window.addEventListener('blur', resetCursor);
+      if (reduced.addEventListener) reduced.addEventListener('change', resetCursor);
+      if (fine.addEventListener) fine.addEventListener('change', resetCursor);
     }
   }
 
@@ -279,6 +289,7 @@
     if (!reduced.matches) {
       let idx = 0;
       const nextWord = () => {
+        if (reduced.matches || document.hidden) return;
         idx = (idx + 1) % flapWords.length;
         const word = flapWords[idx];
         flapEls.forEach((el, i) => {
@@ -323,43 +334,42 @@
   const rows = $$('#list .row');
   const filterNames = { all: 'Semua proyek', game: 'Game', android: 'Android', web: 'Web & PWA' };
   let filterOpen = false;
-  let filterValue = 'all';
-
-  function setFilterOpen(open, focusOption) {
+  function setFilterOpen(open) {
     if (!filter || !filterBtn || !filterList) return;
     filterOpen = open;
     filter.classList.toggle('open', open);
     filterBtn.setAttribute('aria-expanded', String(open));
     filterList.setAttribute('aria-hidden', String(!open));
+    filterList.toggleAttribute('inert', !open);
     options.forEach(o => { o.tabIndex = open && o.getAttribute('aria-selected') === 'true' ? 0 : -1; });
-    if (open && focusOption) {
+    if (open) {
       const sel = options.find(o => o.getAttribute('aria-selected') === 'true') || options[0];
-      if (sel) { options.forEach(o => { o.tabIndex = o === sel ? 0 : -1; }); sel.focus({ preventScroll: true }); }
+      if (sel) sel.focus({ preventScroll: true });
     }
   }
   function closeFilter(returnFocus) {
     if (!filterOpen) return;
-    setFilterOpen(false);
     if (returnFocus && filterBtn) filterBtn.focus({ preventScroll: true });
+    setFilterOpen(false);
   }
   function applyFilter(value) {
     if (!options.length) return;
-    filterValue = value;
     options.forEach(o => o.setAttribute('aria-selected', String(o.dataset.value === value)));
     if (filterLabel) filterLabel.textContent = filterNames[value] || 'Semua proyek';
-    if (filterBtn) filterBtn.setAttribute('aria-label', 'Saring proyek, saat ini ' + (filterNames[value] || 'Semua proyek'));
+    if (filterBtn) filterBtn.setAttribute('aria-label', 'Saring proyek: ' + (filterNames[value] || 'Semua proyek'));
     rows.forEach(r => { r.hidden = value !== 'all' && r.dataset.kind !== value; });
     const preview = $('#hoverPreview');
     if (preview) preview.classList.remove('on');
     closeFilter(true);
+    handleScroll();
   }
   if (filterBtn) {
-    filterBtn.addEventListener('click', e => {
-      e.stopPropagation();
-      setFilterOpen(!filterOpen, true);
+    filterBtn.addEventListener('click', () => {
+      if (filterOpen) closeFilter(true);
+      else setFilterOpen(true);
     });
     filterBtn.addEventListener('keydown', e => {
-      if (e.key === 'ArrowDown' && !filterOpen) { e.preventDefault(); setFilterOpen(true, true); }
+      if (e.key === 'ArrowDown' && !filterOpen) { e.preventDefault(); setFilterOpen(true); }
       if (e.key === 'Escape') closeFilter(false);
     });
   }
@@ -387,10 +397,14 @@
       } else if (e.key === 'Escape') {
         e.preventDefault(); e.stopPropagation(); closeFilter(true);
       } else if (e.key === 'Tab') {
-        closeFilter(false);
+        // Lanjutkan urutan Tab dari tombol filter, bukan opsi yang disembunyikan.
+        closeFilter(true);
       }
     });
   }
+  if (filter) filter.addEventListener('focusout', e => {
+    if (e.relatedTarget && !filter.contains(e.relatedTarget)) closeFilter(false);
+  });
   document.addEventListener('pointerdown', e => {
     if (filterOpen && filter && !filter.contains(e.target)) closeFilter(false);
   });
@@ -447,6 +461,7 @@
   const dNext = $('#nextProject');
   let visibleRows = [];
   let currentRow = null;
+  let projectTrigger = null;
 
   function fillDialog(row) {
     const btn = row ? $('.row-btn', row) : null;
@@ -458,7 +473,7 @@
     if (dDesc) dDesc.textContent = d.desc;
     if (dMeta) dMeta.textContent = d.kindLabel + ' / ' + d.year;
     if (dStack) dStack.textContent = d.stack;
-    if (dLink) dLink.href = d.url;
+    if (dLink) dLink.href = btn.href;
     if (dPrev) dPrev.disabled = visibleRows.length < 2;
     if (dNext) dNext.disabled = visibleRows.length < 2;
     if (dImage && dImage.animate && !reduced.matches) {
@@ -468,41 +483,59 @@
       );
     }
   }
-  function openProject(row) {
+  function openProject(row, link) {
     if (!dialog) return;
     visibleRows = rows.filter(r => !r.hidden);
     if (!visibleRows.includes(row)) return;
+    projectTrigger = link;
     fillDialog(row);
     if (preview) preview.classList.remove('on');
     if (filterOpen) closeFilter(false);
-    if (!dialog.open) dialog.showModal();
+    resetCursor();
+    dialog.showModal();
+    dialog.scrollTop = 0;
     html.classList.add('modal-open');
   }
   function stepProject(dir) {
-    if (!visibleRows.length) return;
+    if (visibleRows.length < 2) return;
     const i = visibleRows.indexOf(currentRow);
     const next = (i + dir + visibleRows.length) % visibleRows.length;
     fillDialog(visibleRows[next]);
   }
-  rows.forEach(row => {
-    const btn = $('.row-btn', row);
-    if (btn) btn.addEventListener('click', () => openProject(row));
-  });
-  if (dialog) {
+  if (dialog && typeof dialog.showModal === 'function') {
+    rows.forEach(row => {
+      const link = $('.row-btn', row);
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', e => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openProject(row, link);
+      });
+    });
     if (closeDialogBtn) closeDialogBtn.addEventListener('click', () => dialog.close());
     if (dPrev) dPrev.addEventListener('click', () => stepProject(-1));
     if (dNext) dNext.addEventListener('click', () => stepProject(1));
-    dialog.addEventListener('click', e => {
+    let pressedBackdrop = false;
+    const isBackdrop = e => {
       const r = dialog.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      return e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+    };
+    dialog.addEventListener('pointerdown', e => { pressedBackdrop = isBackdrop(e); });
+    dialog.addEventListener('pointercancel', () => { pressedBackdrop = false; });
+    dialog.addEventListener('click', e => {
+      if (pressedBackdrop && isBackdrop(e)) dialog.close();
+      pressedBackdrop = false;
     });
     dialog.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); stepProject(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); stepProject(1); }
     });
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;
       html.classList.remove('modal-open');
       currentRow = null;
+      if (projectTrigger && document.activeElement === document.body) projectTrigger.focus({ preventScroll: true });
+      projectTrigger = null;
     });
   }
 
@@ -511,6 +544,8 @@
      ---------------------------------------------------------------------- */
   const copyBtn = $('#copyBtn');
   if (copyBtn) {
+    const original = copyBtn.textContent;
+    let resetCopy;
     copyBtn.addEventListener('click', async () => {
       let ok = false;
       try {
@@ -528,11 +563,12 @@
         ta.select();
         try { ok = document.execCommand('copy'); } catch (_) {}
         ta.remove();
+        copyBtn.focus({ preventScroll: true });
       }
       if (!ok) { window.prompt('Salin alamat email:', EMAIL); return; }
-      const original = copyBtn.textContent;
+      clearTimeout(resetCopy);
       copyBtn.textContent = 'Tersalin ✓';
-      setTimeout(() => { copyBtn.textContent = original; }, 1900);
+      resetCopy = setTimeout(() => { copyBtn.textContent = original; }, 1900);
     });
   }
 
@@ -559,15 +595,15 @@
   let lastY = window.scrollY || 0;
   let ticking = false;
 
-  function handleScroll(force) {
-    if (ticking && !force) return;
+  function handleScroll() {
+    if (ticking) return;
     ticking = true;
     raf(() => {
       ticking = false;
       const y = window.scrollY || window.pageYOffset || 0;
       if (nav) {
         nav.classList.toggle('scrolled', y > 18);
-        if (panelOpen) nav.classList.remove('hidden');
+        if (panelOpen || nav.contains(document.activeElement)) nav.classList.remove('hidden');
         else if (y > lastY + 6 && y > 520) nav.classList.add('hidden');
         else if (y < lastY - 6 || y < 160) nav.classList.remove('hidden');
       }
@@ -575,8 +611,11 @@
         const max = document.documentElement.scrollHeight - window.innerHeight;
         progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
       }
-      if (toTop) toTop.classList.toggle('show', y > 440 && !panelOpen);
-      if (filterOpen) closeFilter(false);
+      if (toTop) {
+        const show = y > 440 && !panelOpen;
+        toTop.classList.toggle('show', show);
+        toTop.tabIndex = show ? 0 : -1;
+      }
       lastY = y;
       updateActive();
     });
@@ -588,18 +627,17 @@
   if (toTop) {
     toTop.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
-      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      if (location.hash) history.pushState(null, '', location.pathname + location.search);
+      focusSection(sections[0]);
     });
   }
 
   /* ----------------------------------------------------------------------
      16 · Init
      ---------------------------------------------------------------------- */
-  if (panel) { panel.inert = true; panel.setAttribute('aria-hidden', 'true'); }
-  if (filterList) filterList.setAttribute('aria-hidden', 'true');
   updateActive();
   raf(movePill);
-  handleScroll(true);
-  window.addEventListener('load', () => { movePill(); handleScroll(true); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { movePill(); handleScroll(true); });
+  handleScroll();
+  window.addEventListener('load', () => { movePill(); handleScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { movePill(); handleScroll(); });
 })();

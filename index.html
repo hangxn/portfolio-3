@@ -24,8 +24,8 @@
 })();
 </script>
 <link rel="preload" href="assets/farhan.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 
@@ -59,7 +59,7 @@
 </header>
 
 <!-- Panel menu: morphing drawer / mega panel -->
-<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert tabindex="-1">
   <div class="panel-inner">
     <div class="panel-col">
       <p class="label">Jelajahi</p>
@@ -136,12 +136,12 @@
         <h2>Enam proyek,<br><em>semua bisa dibuka.</em></h2>
       </div>
       <div class="filter" id="filter">
-        <button type="button" class="filter-btn" aria-haspopup="listbox" aria-expanded="false" id="filterBtn">
+        <button type="button" class="filter-btn" aria-label="Saring proyek: Semua proyek" aria-haspopup="listbox" aria-expanded="false" aria-controls="filterList" id="filterBtn">
           <span id="filterLabel">Semua proyek</span>
           <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5 6 9l5-5.5"/></svg>
         </button>
-        <ul class="filter-list" role="listbox" aria-label="Saring proyek" aria-hidden="true">
-          <li role="option" tabindex="0" aria-selected="true" data-value="all">Semua proyek <small>06</small></li>
+        <ul class="filter-list" id="filterList" role="listbox" aria-label="Saring proyek" aria-hidden="true" inert>
+          <li role="option" tabindex="-1" aria-selected="true" data-value="all">Semua proyek <small>06</small></li>
           <li role="option" tabindex="-1" aria-selected="false" data-value="game">Game <small>01</small></li>
           <li role="option" tabindex="-1" aria-selected="false" data-value="android">Android <small>01</small></li>
           <li role="option" tabindex="-1" aria-selected="false" data-value="web">Web &amp; PWA <small>04</small></li>
@@ -151,76 +151,70 @@
 
     <ol class="list" id="list">
       <li class="row" data-kind="game" data-cursor="Buka">
-        <button type="button" class="row-btn"
+        <a class="row-btn" href="https://hangxn.github.io/gebukara-pixel-open-world/"
           data-title="Gebukara" data-kind-label="Web game" data-year="2026" data-image="assets/proj-gebukara.webp"
-          data-desc="Metroidvania web yang terinspirasi Hollow Knight. Tujuh dunia, 38 monster, kampanye “24 Jam Menuju Hidup”, dan tata letak tombol yang bisa diatur sendiri." data-stack="Canvas · JavaScript · Game design"
-          data-url="https://hangxn.github.io/gebukara-pixel-open-world/">
+          data-desc="Metroidvania web yang terinspirasi Hollow Knight. Tujuh dunia, 38 monster, kampanye “24 Jam Menuju Hidup”, dan tata letak tombol yang bisa diatur sendiri." data-stack="Canvas · JavaScript · Game design">
           <span class="row-num">01</span>
           <span class="row-thumb"><img src="assets/proj-gebukara.webp" alt="" loading="lazy"></span>
           <span class="row-title">Gebukara</span>
           <span class="row-tag">Web game · Canvas</span>
           <span class="row-arrow" aria-hidden="true">↗</span>
-        </button>
+        </a>
       </li>
       <li class="row" data-kind="android" data-cursor="Buka">
-        <button type="button" class="row-btn"
+        <a class="row-btn" href="https://github.com/hangxn/han-launcher/releases"
           data-title="Han Launcher" data-kind-label="Aplikasi Android" data-year="2026" data-image="assets/proj-han.webp"
-          data-desc="Launcher Android dari basis AOSP Launcher3. Liquid glass, icon pack, Material You, dan folder membesar yang isinya bisa langsung diketuk." data-stack="Android · Java · Launcher3"
-          data-url="https://github.com/hangxn/han-launcher/releases">
+          data-desc="Launcher Android dari basis AOSP Launcher3. Liquid glass, icon pack, Material You, dan folder membesar yang isinya bisa langsung diketuk." data-stack="Android · Java · Launcher3">
           <span class="row-num">02</span>
           <span class="row-thumb"><img src="assets/proj-han.webp" alt="" loading="lazy"></span>
           <span class="row-title">Han Launcher</span>
           <span class="row-tag">Aplikasi Android</span>
           <span class="row-arrow" aria-hidden="true">↗</span>
-        </button>
+        </a>
       </li>
       <li class="row" data-kind="web" data-cursor="Buka">
-        <button type="button" class="row-btn"
+        <a class="row-btn" href="https://hangxn.github.io/indxgams/"
           data-title="Indxgams" data-kind-label="Website" data-year="2025" data-image="assets/proj-indxgams.webp"
-          data-desc="Situs unduh game Android dengan Material 3 murni. Ringan, tema bisa diganti, pencarian fuzzy, daftar favorit, dan panel admin terkunci." data-stack="Material 3 · PWA · GitHub Pages"
-          data-url="https://hangxn.github.io/indxgams/">
+          data-desc="Situs unduh game Android dengan Material 3 murni. Ringan, tema bisa diganti, pencarian fuzzy, daftar favorit, dan panel admin terkunci." data-stack="Material 3 · PWA · GitHub Pages">
           <span class="row-num">03</span>
           <span class="row-thumb"><img src="assets/proj-indxgams.webp" alt="" loading="lazy"></span>
           <span class="row-title">Indxgams</span>
           <span class="row-tag">Website · PWA</span>
           <span class="row-arrow" aria-hidden="true">↗</span>
-        </button>
+        </a>
       </li>
       <li class="row" data-kind="web" data-cursor="Buka">
-        <button type="button" class="row-btn"
+        <a class="row-btn" href="https://hangxn.github.io/lintara/"
           data-title="Lintara" data-kind-label="PWA" data-year="2025" data-image="assets/proj-lintara.webp"
-          data-desc="Satu feed untuk Facebook, Instagram, Threads, dan X. Mode gelap-terang, navigasi bawah dengan ikon outline, dan alur baca yang tenang." data-stack="PWA · JavaScript · UI design"
-          data-url="https://hangxn.github.io/lintara/">
+          data-desc="Satu feed untuk Facebook, Instagram, Threads, dan X. Mode gelap-terang, navigasi bawah dengan ikon outline, dan alur baca yang tenang." data-stack="PWA · JavaScript · UI design">
           <span class="row-num">04</span>
           <span class="row-thumb"><img src="assets/proj-lintara.webp" alt="" loading="lazy"></span>
           <span class="row-title">Lintara</span>
           <span class="row-tag">PWA · UI design</span>
           <span class="row-arrow" aria-hidden="true">↗</span>
-        </button>
+        </a>
       </li>
       <li class="row" data-kind="web" data-cursor="Buka">
-        <button type="button" class="row-btn"
+        <a class="row-btn" href="https://hangxn.github.io/trendara-forex-saham/"
           data-title="Trendara" data-kind-label="Dashboard" data-year="2025" data-image="assets/proj-trendara.webp"
-          data-desc="Dashboard analisis forex dan saham: grafik harga, indikator teknikal, skor sinyal, kalkulator risiko, dan panel AI." data-stack="Data viz · API · AI panel"
-          data-url="https://hangxn.github.io/trendara-forex-saham/">
+          data-desc="Dashboard analisis forex dan saham: grafik harga, indikator teknikal, skor sinyal, kalkulator risiko, dan panel AI." data-stack="Data viz · API · AI panel">
           <span class="row-num">05</span>
           <span class="row-thumb"><img src="assets/proj-trendara.webp" alt="" loading="lazy"></span>
           <span class="row-title">Trendara</span>
           <span class="row-tag">Dashboard · Data</span>
           <span class="row-arrow" aria-hidden="true">↗</span>
-        </button>
+        </a>
       </li>
       <li class="row" data-kind="web" data-cursor="Buka">
-        <button type="button" class="row-btn"
+        <a class="row-btn" href="https://hangxn.github.io/"
           data-title="Portofolio 01" data-kind-label="Website" data-year="2024" data-image="assets/proj-portfolio.webp"
-          data-desc="Desktop Arch Linux dengan Hyprland yang bisa dimainkan di browser. Lima workspace, terminal sungguhan, catur, dan pemutar musik." data-stack="React · Tailwind · Framer Motion"
-          data-url="https://hangxn.github.io/">
+          data-desc="Desktop Arch Linux dengan Hyprland yang bisa dimainkan di browser. Lima workspace, terminal sungguhan, catur, dan pemutar musik." data-stack="React · Tailwind · Framer Motion">
           <span class="row-num">06</span>
           <span class="row-thumb"><img src="assets/proj-portfolio.webp" alt="" loading="lazy"></span>
           <span class="row-title">Portofolio 01</span>
           <span class="row-tag">Website · Eksperimen</span>
           <span class="row-arrow" aria-hidden="true">↗</span>
-        </button>
+        </a>
       </li>
     </ol>
 
@@ -275,13 +269,13 @@
   </div>
 </footer>
 
-<button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">
+<button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas" tabindex="-1">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M4.5 11.5 12 4l7.5 7.5"/></svg>
 </button>
 
 <nav class="dock" id="dock" aria-label="Navigasi bawah">
   <span class="dock-pill" aria-hidden="true"></span>
-  <a href="#atas" data-target="atas" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></a>
+  <a href="#atas" data-target="atas" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></a>
   <a href="#karya" data-target="karya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Karya</span></a>
   <a href="#profil" data-target="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profil</span></a>
   <a href="#kontak" data-target="kontak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Kontak</span></a>
