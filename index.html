@@ -1,304 +1,151 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muhamad Farhanudin — Web game, Android &amp; alat AI</title>
-<meta name="description" content="Portofolio Muhamad Farhanudin, developer otodidak dari Bogor. Game web, aplikasi Android, PWA, dan alat bantu AI yang bisa langsung dicoba.">
-<meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Muhamad Farhanudin — Portofolio 03">
-<meta property="og:description" content="Developer otodidak dari Bogor. Enam proyek live: game web, launcher Android, PWA, dan alat AI.">
-<meta property="og:url" content="https://hangxn.github.io/portfolio-3/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://hangxn.github.io/portfolio-3/assets/farhan.webp">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/mark.svg">
-<script>
-(function () {
-  try {
-    var t = localStorage.getItem('mf-theme');
-    if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.dataset.theme = t;
-  } catch (e) {}
-})();
-</script>
-<link rel="preload" href="assets/farhan.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="app.js?v=2" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Alex Morgan, a fictional creative developer. Explore a portfolio built like a live multiplayer canvas.">
+  <title>Alex Morgan — The Shipping Canvas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff4d15'/%3E%3Cpath d='M9 10l5 14 3-7 7-3z' fill='%230a0a0a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400..800&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=canvas1">
+  <script src="app.js?v=canvas1" defer></script>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 14 10-7 1-3 6Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2m2 5a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+  </svg>
 
-<a class="skip" href="#karya">Lewati ke karya</a>
-
-<!-- Tirai pembuka: tiga panel warna, clip reveal -->
-<div class="intro" aria-hidden="true"><i></i><i></i><i></i><b>MF</b></div>
-
-<!-- Kursor kustom -->
-<div class="cursor" aria-hidden="true"><span class="ring"><b class="cursor-label"></b></span><span class="dot"></span></div>
-
-<div class="progress" aria-hidden="true"><i></i></div>
-
-<header class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#atas" aria-label="Muhamad Farhanudin, ke atas">MF<span>03</span></a>
-    <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="#karya">Karya</a>
-      <a href="#profil">Profil</a>
-      <a href="#kontak">Kontak</a>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="top">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Alex Morgan, home"><svg><use href="#i-cursor"/></svg></a>
+      <a href="#home" aria-current="location">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
-    <div class="nav-actions">
-      <button type="button" class="icon-btn" id="themeBtn" aria-label="Ganti tema gelap atau terang" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
-      </button>
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="panel">
-        <span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
+  </header>
 
-<!-- Panel menu: morphing drawer / mega panel -->
-<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert tabindex="-1">
-  <div class="panel-inner">
-    <div class="panel-col">
-      <p class="label">Jelajahi</p>
-      <a class="panel-link" href="#karya"><i>01</i> Karya <small>06 proyek</small></a>
-      <a class="panel-link" href="#profil"><i>02</i> Profil <small>2020—2026</small></a>
-      <a class="panel-link" href="#kontak"><i>03</i> Kontak <small>Email &amp; GitHub</small></a>
-    </div>
-    <div class="panel-col panel-projects">
-      <p class="label">Proyek teratas</p>
-      <a href="https://hangxn.github.io/gebukara-pixel-open-world/" target="_blank" rel="noopener">Gebukara <small>↗</small></a>
-      <a href="https://github.com/hangxn/han-launcher/releases" target="_blank" rel="noopener">Han Launcher <small>↗</small></a>
-      <a href="https://hangxn.github.io/trendara-forex-saham/" target="_blank" rel="noopener">Trendara <small>↗</small></a>
-    </div>
-    <div class="panel-col panel-meta">
-      <p class="label">Lainnya</p>
-      <a href="https://github.com/hangxn" target="_blank" rel="noopener">GitHub <small>@hangxn</small></a>
-      <a href="https://hangxn.github.io/" target="_blank" rel="noopener">Portofolio 01 <small>Arch</small></a>
-      <a href="mailto:bisnis.farhanhgood@gmail.com">Email <small>kirim</small></a>
-      <p class="panel-note">Bogor, Indonesia · <span class="panel-wib">— WIB</span></p>
-    </div>
-  </div>
-</div>
-
-<main>
-  <!-- ============ HERO ============ -->
-  <section class="hero wrap" id="atas">
-    <div class="hero-copy">
-      <p class="kicker"><span class="live"></span> Portofolio 03 <span class="sep">/</span> Bogor, Indonesia <time id="clock">— WIB</time></p>
-      <h1>
-        <span class="line"><span>Web game,</span></span>
-        <span class="line"><span>Android, &amp;</span></span>
-        <span class="line"><span><em>alat AI.</em></span></span>
-      </h1>
-      <p class="flap-line"><span class="label">Saya bikin</span><span class="flaps" id="flaps" aria-hidden="true"></span><span class="sr-only">web game, aplikasi Android, alat AI, dan website</span></p>
-      <p class="lead">Muhamad Farhanudin — developer otodidak dari Bogor. Sebelum ngoding, saya bekerja di lapangan. Sekarang saya merilis game, aplikasi, dan alat bantu yang benar-benar bisa dipakai.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#karya" data-magnet data-cursor="Lihat">Lihat karya <span aria-hidden="true">↓</span></a>
-        <a class="btn ghost" href="mailto:bisnis.farhanhgood@gmail.com" data-magnet data-cursor="Email">Ajak kerja sama</a>
+  <main>
+    <section class="hero" id="home" aria-labelledby="page-title">
+      <div class="hero-inner wrap">
+        <div class="hero-meta mono" aria-hidden="true"><span>FRAME 01 / INTRO</span><span class="hero-coordinate">X 000 &nbsp; Y 000</span><span><i class="dot"></i> CANVAS ONLINE</span></div>
+        <div class="stage">
+          <div class="backtype" aria-hidden="true">PORTFOLIO</div>
+          <figure class="portrait">
+            <img src="assets/canvas-portrait.webp" width="800" height="1000" alt="Black-and-white stock studio portrait" fetchpriority="high">
+            <figcaption class="mono">LAYER 01 / PORTRAIT</figcaption>
+          </figure>
+          <div class="hero-copy" data-build>
+            <p class="eyebrow mono">↳ Hello, I'm</p>
+            <h1 id="page-title">Alex <br>Morgan<span>.</span></h1>
+            <p class="role mono">Creative developer &amp; AI builder</p>
+            <p class="bio">I build fast, thoughtful web products that feel good to use and hold up when real people use them.</p>
+            <a class="button" href="#contact">Hire now <svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <dl class="hero-stats" data-build>
+            <div><dt>Projects shipped</dt><dd>40+</dd></div>
+            <div><dt>Years building</dt><dd>02</dd></div>
+            <div><dt>Prototypes tested</dt><dd>28</dd></div>
+          </dl>
+        </div>
+        <div class="hero-strip mono"><span>BASED IN [CITY] / 2026</span><span><i class="dot"></i> OPEN TO OPPORTUNITIES</span></div>
       </div>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div data-build><p class="eyebrow mono">01 / Selected work</p><h2 id="work-title">Work that<br><span>ships.</span></h2></div>
+        <dl class="work-stats" data-build><div><dt>Products</dt><dd>04</dd></div><div><dt>Clients</dt><dd>02</dd></div><div><dt>Ships</dt><dd>40+</dd></div></dl>
+      </div>
+      <div class="projects">
+        <article class="card" id="project-01" data-build>
+          <div class="card-label mono"><span>01</span> PRODUCT / AI</div>
+          <h3>Signal Desk</h3><p>A calmer inbox for customer feedback.</p>
+          <ul class="achievements"><li>Groups duplicate feedback into themes.</li><li>Streams summaries with links to source notes.</li><li>Queues ingestion jobs with safe retries.</li></ul>
+          <footer><ul class="tags" aria-label="Tech stack"><li>Next.js</li><li>TypeScript</li><li>Postgres</li></ul><a href="#preview-signal">Live demo <svg><use href="#i-out"/></svg></a></footer>
+        </article>
+        <article class="card" id="project-02" data-build>
+          <div class="card-label mono"><span>02</span> WEB / PERFORMANCE</div>
+          <h3>Pulseboard</h3><p>A live dashboard for releases and incidents.</p>
+          <ul class="achievements"><li>Streams service events without polling.</li><li>Renders long event lists with virtualization.</li><li>Stores filter state in shareable URLs.</li></ul>
+          <footer><ul class="tags" aria-label="Tech stack"><li>React</li><li>FastAPI</li><li>Redis</li></ul><a href="#preview-pulse">Live demo <svg><use href="#i-out"/></svg></a></footer>
+        </article>
+        <article class="card" id="project-03" data-build>
+          <div class="card-label mono"><span>03</span> SYSTEM / UI</div>
+          <h3>Forma Kit</h3><p>A practical component kit for product teams.</p>
+          <ul class="achievements"><li>Maps design tokens to component themes.</li><li>Documents keyboard and focus behavior.</li><li>Builds previews for each component variant.</li></ul>
+          <footer><ul class="tags" aria-label="Tech stack"><li>Tailwind</li><li>Storybook</li><li>pnpm</li></ul><a href="#preview-forma">Live demo <svg><use href="#i-out"/></svg></a></footer>
+        </article>
+        <article class="card" id="project-04" data-build>
+          <div class="card-label mono"><span>04</span> PLATFORM / DX</div>
+          <h3>Launchline</h3><p>A release checklist that lives with the code.</p>
+          <ul class="achievements"><li>Validates release metadata before deploy.</li><li>Builds changelogs from pull requests.</li><li>Publishes a versioned release history.</li></ul>
+          <footer><ul class="tags" aria-label="Tech stack"><li>TypeScript</li><li>GitHub Actions</li><li>Turborepo</li></ul><a href="#preview-launch">Live demo <svg><use href="#i-out"/></svg></a></footer>
+        </article>
+      </div>
+      <div class="previews" aria-label="Project demos">
+        <details id="preview-signal"><summary>01 / Signal Desk demo</summary><p>Group sample feedback by theme.</p><div class="demo-controls"><button data-demo="signal" data-value="Speed">Speed</button><button data-demo="signal" data-value="Billing">Billing</button></div><output aria-live="polite">Select a theme to see its sample feedback.</output></details>
+        <details id="preview-pulse"><summary>02 / Pulseboard demo</summary><p>Filter a sample release log.</p><div class="demo-controls"><button data-demo="pulse" data-value="Deploys">Deploys</button><button data-demo="pulse" data-value="Incidents">Incidents</button></div><output aria-live="polite">Select an event type to filter the log.</output></details>
+        <details id="preview-forma"><summary>03 / Forma Kit demo</summary><p>Preview a component accent token.</p><div class="demo-controls"><button data-demo="forma" data-value="Flame">Flame</button><button data-demo="forma" data-value="Mint">Mint</button></div><output aria-live="polite">Select a token to update the preview.</output></details>
+        <details id="preview-launch"><summary>04 / Launchline demo</summary><p>Run a sample release check.</p><div class="demo-controls"><button data-demo="launch" data-value="Check release">Check release</button></div><output aria-live="polite">Three checks are ready to run.</output></details>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Tech stack: FastAPI, C++, Java, pnpm, Turborepo, Git, GitHub, Postman, React, TypeScript">
+      <div class="marquee-track mono" aria-hidden="true"><span>FastAPI <b>+</b> C++ <b>+</b> Java <b>+</b> pnpm <b>+</b> Turborepo <b>+</b> Git <b>+</b> GitHub <b>+</b> Postman <b>+</b> React <b>+</b> TypeScript <b>+</b></span><span>FastAPI <b>+</b> C++ <b>+</b> Java <b>+</b> pnpm <b>+</b> Turborepo <b>+</b> Git <b>+</b> GitHub <b>+</b> Postman <b>+</b> React <b>+</b> TypeScript <b>+</b></span></div>
     </div>
 
-    <figure class="portrait" data-bend>
-      <div class="portrait-frame">
-        <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span>
-        <span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
-        <img src="assets/farhan.webp" width="760" height="1013" alt="Muhamad Farhanudin" fetchpriority="high">
-        <svg class="scribble" viewBox="0 0 400 90" aria-hidden="true" preserveAspectRatio="none">
-          <path d="M12 62C88 30 182 78 268 44c34-13 66-6 104 6"/>
-          <path d="M20 76c78-18 160 8 250-8 32-6 58-2 88 2"/>
-        </svg>
-        <span class="stamp" aria-hidden="true">OTODIDAK</span>
-      </div>
-      <figcaption><span>MF / 03</span><span>Bogor · 2026</span></figcaption>
-    </figure>
-
-    <dl class="stats">
-      <div><dt>Proyek live</dt><dd>06</dd></div>
-      <div><dt>Peran di dunia kerja</dt><dd>04</dd></div>
-      <div><dt>Mulai belajar ngoding</dt><dd>2020</dd></div>
-      <div><dt>Status</dt><dd class="status">Terbuka</dd></div>
-    </dl>
-  </section>
-
-  <!-- ============ TICKER ============ -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="ticker"></div>
-  </div>
-
-  <!-- ============ KARYA ============ -->
-  <section class="section wrap" id="karya">
-    <header class="sec-head">
-      <div>
-        <p class="label"><i>01</i> Karya pilihan</p>
-        <h2>Enam proyek,<br><em>semua bisa dibuka.</em></h2>
-      </div>
-      <div class="filter" id="filter">
-        <button type="button" class="filter-btn" aria-label="Saring proyek: Semua proyek" aria-haspopup="listbox" aria-expanded="false" aria-controls="filterList" id="filterBtn">
-          <span id="filterLabel">Semua proyek</span>
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5 6 9l5-5.5"/></svg>
-        </button>
-        <ul class="filter-list" id="filterList" role="listbox" aria-label="Saring proyek" aria-hidden="true" inert>
-          <li role="option" tabindex="-1" aria-selected="true" data-value="all">Semua proyek <small>06</small></li>
-          <li role="option" tabindex="-1" aria-selected="false" data-value="game">Game <small>01</small></li>
-          <li role="option" tabindex="-1" aria-selected="false" data-value="android">Android <small>01</small></li>
-          <li role="option" tabindex="-1" aria-selected="false" data-value="web">Web &amp; PWA <small>04</small></li>
-        </ul>
-      </div>
-    </header>
-
-    <ol class="list" id="list">
-      <li class="row" data-kind="game" data-cursor="Buka">
-        <a class="row-btn" href="https://hangxn.github.io/gebukara-pixel-open-world/"
-          data-title="Gebukara" data-kind-label="Web game" data-year="2026" data-image="assets/proj-gebukara.webp"
-          data-desc="Metroidvania web yang terinspirasi Hollow Knight. Tujuh dunia, 38 monster, kampanye “24 Jam Menuju Hidup”, dan tata letak tombol yang bisa diatur sendiri." data-stack="Canvas · JavaScript · Game design">
-          <span class="row-num">01</span>
-          <span class="row-thumb"><img src="assets/proj-gebukara.webp" alt="" loading="lazy"></span>
-          <span class="row-title">Gebukara</span>
-          <span class="row-tag">Web game · Canvas</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="row" data-kind="android" data-cursor="Buka">
-        <a class="row-btn" href="https://github.com/hangxn/han-launcher/releases"
-          data-title="Han Launcher" data-kind-label="Aplikasi Android" data-year="2026" data-image="assets/proj-han.webp"
-          data-desc="Launcher Android dari basis AOSP Launcher3. Liquid glass, icon pack, Material You, dan folder membesar yang isinya bisa langsung diketuk." data-stack="Android · Java · Launcher3">
-          <span class="row-num">02</span>
-          <span class="row-thumb"><img src="assets/proj-han.webp" alt="" loading="lazy"></span>
-          <span class="row-title">Han Launcher</span>
-          <span class="row-tag">Aplikasi Android</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="row" data-kind="web" data-cursor="Buka">
-        <a class="row-btn" href="https://hangxn.github.io/indxgams/"
-          data-title="Indxgams" data-kind-label="Website" data-year="2025" data-image="assets/proj-indxgams.webp"
-          data-desc="Situs unduh game Android dengan Material 3 murni. Ringan, tema bisa diganti, pencarian fuzzy, daftar favorit, dan panel admin terkunci." data-stack="Material 3 · PWA · GitHub Pages">
-          <span class="row-num">03</span>
-          <span class="row-thumb"><img src="assets/proj-indxgams.webp" alt="" loading="lazy"></span>
-          <span class="row-title">Indxgams</span>
-          <span class="row-tag">Website · PWA</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="row" data-kind="web" data-cursor="Buka">
-        <a class="row-btn" href="https://hangxn.github.io/lintara/"
-          data-title="Lintara" data-kind-label="PWA" data-year="2025" data-image="assets/proj-lintara.webp"
-          data-desc="Satu feed untuk Facebook, Instagram, Threads, dan X. Mode gelap-terang, navigasi bawah dengan ikon outline, dan alur baca yang tenang." data-stack="PWA · JavaScript · UI design">
-          <span class="row-num">04</span>
-          <span class="row-thumb"><img src="assets/proj-lintara.webp" alt="" loading="lazy"></span>
-          <span class="row-title">Lintara</span>
-          <span class="row-tag">PWA · UI design</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="row" data-kind="web" data-cursor="Buka">
-        <a class="row-btn" href="https://hangxn.github.io/trendara-forex-saham/"
-          data-title="Trendara" data-kind-label="Dashboard" data-year="2025" data-image="assets/proj-trendara.webp"
-          data-desc="Dashboard analisis forex dan saham: grafik harga, indikator teknikal, skor sinyal, kalkulator risiko, dan panel AI." data-stack="Data viz · API · AI panel">
-          <span class="row-num">05</span>
-          <span class="row-thumb"><img src="assets/proj-trendara.webp" alt="" loading="lazy"></span>
-          <span class="row-title">Trendara</span>
-          <span class="row-tag">Dashboard · Data</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="row" data-kind="web" data-cursor="Buka">
-        <a class="row-btn" href="https://hangxn.github.io/"
-          data-title="Portofolio 01" data-kind-label="Website" data-year="2024" data-image="assets/proj-portfolio.webp"
-          data-desc="Desktop Arch Linux dengan Hyprland yang bisa dimainkan di browser. Lima workspace, terminal sungguhan, catur, dan pemutar musik." data-stack="React · Tailwind · Framer Motion">
-          <span class="row-num">06</span>
-          <span class="row-thumb"><img src="assets/proj-portfolio.webp" alt="" loading="lazy"></span>
-          <span class="row-title">Portofolio 01</span>
-          <span class="row-tag">Website · Eksperimen</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ol>
-
-    <p class="list-empty" id="listEmpty" hidden>Tidak ada proyek di kategori ini.</p>
-
-    <!-- Pratinjau mengikuti kursor (desktop) -->
-    <div class="hover-preview" id="hoverPreview" aria-hidden="true"><img alt=""></div>
-  </section>
-
-  <!-- ============ PROFIL ============ -->
-  <section class="section wrap profile" id="profil">
-    <div class="profile-intro">
-      <p class="label"><i>02</i> Profil</p>
-      <h2>Dari meja servis<br><em>ke baris kode.</em></h2>
-      <p class="lead">Saya nggak mulai dari jurusan IT. Selama bertahun-tahun saya bekerja di lapangan — memperbaiki ponsel, mengurus kualitas produk, memimpin tim housekeeping, sampai melayani pelanggan. Semua itu mengajarkan cara mencari sumber masalah dan menyelesaikannya dengan tenang.</p>
-      <p class="lead">Malam hari saya belajar sendiri: JavaScript, React, Android, dan canvas. Hasilnya proyek-proyek yang bisa kamu buka dan pakai hari ini.</p>
-      <ul class="skills" aria-label="Keahlian">
-        <li>JavaScript</li><li>React</li><li>Tailwind</li><li>Android</li><li>Canvas game</li><li>GitHub Pages</li><li>UI design</li><li>Kepemimpinan tim</li>
-      </ul>
-    </div>
-
-    <div class="profile-side">
+    <section class="section wrap record" id="experience" aria-labelledby="record-title">
+      <div data-build><p class="eyebrow mono">02 / Track record</p><h2 id="record-title">Built fast.<br><span>Shipped real.</span></h2><p class="record-number">40<span>.</span></p><p class="muted">Sample launches, iterations, and experiments. One habit: put the work in people’s hands.</p></div>
       <ol class="timeline">
-        <li><p class="label">2025 — 2026</p><h3>Waiter</h3><p>BBQ Plaza · Melayani pelanggan dan menjaga ritme tim saat jam sibuk.</p></li>
-        <li><p class="label">2023 — 2025</p><h3>Captain Housekeeping</h3><p>D’Sawah Resto &amp; Resort · Memimpin tim, mengatur jadwal, dan menjaga standar kebersihan resort.</p></li>
-        <li><p class="label">2022 — 2023</p><h3>Finishing Produk</h3><p>Next Conveksi Sablon · Kontrol kualitas dan penyelesaian produk sablon sebelum dikirim.</p></li>
-        <li><p class="label">2020 — 2022</p><h3>Teknisi Servis HP</h3><p>Mimik Cell · Perbaikan perangkat keras dan perangkat lunak ponsel.</p></li>
-        <li><p class="label">2017 — 2019</p><h3>Pendidikan</h3><p>SMA Negeri 1 Cipanas · IPS. Sertifikat K3 Keselamatan Kerja dan Microsoft Office.</p></li>
+        <li data-build><div><h3>Independent developer</h3><p>Building web products and exploring useful AI workflows.</p></div><span class="year">LIVE</span></li>
+        <li data-build><div><h3>Frontend contract</h3><p>Shipped an accessible design system and product dashboard.</p></div><time datetime="2025">2025</time></li>
+        <li data-build><div><h3>Product prototypes</h3><p>Tested small ideas with real feedback and short release cycles.</p></div><time datetime="2024">2024</time></li>
+        <li data-build><div><h3>First open-source release</h3><p>Published a small CLI and learned to maintain it in public.</p></div><time datetime="2023">2023</time></li>
       </ol>
-    </div>
-  </section>
-</main>
+    </section>
 
-<!-- ============ KONTAK ============ -->
-<footer class="contact" id="kontak">
-  <div class="wrap">
-    <p class="label"><i>03</i> Kontak</p>
-    <h2>Punya ide?<br><em>Ngobrol yuk.</em></h2>
-    <div class="contact-actions">
-      <a class="btn" href="mailto:bisnis.farhanhgood@gmail.com" data-magnet data-cursor="Email">bisnis.farhanhgood@gmail.com</a>
-      <button class="btn ghost" type="button" id="copyBtn" data-magnet>Salin email</button>
-    </div>
-    <div class="contact-meta">
-      <a href="https://github.com/hangxn" target="_blank" rel="noopener">GitHub @hangxn ↗</a>
-      <a href="https://hangxn.github.io/" target="_blank" rel="noopener">Portofolio 01 ↗</a>
-    </div>
-    <div class="footer-bar">
-      <span>© 2026 Muhamad Farhanudin</span>
-      <span>Dibangun di Bogor, Indonesia</span>
-      <a href="#atas">Kembali ke atas ↑</a>
-    </div>
+    <section class="section about" id="about" aria-labelledby="about-title"><div class="wrap">
+      <div data-build><p class="eyebrow mono">03 / About</p><h2 id="about-title">Not just code.<br><span>Code that ships.</span></h2></div>
+      <div class="about-intro" data-build><p>I’m a creative developer who likes small teams, clear interfaces, and tools that make the complicated feel simple.</p><p>I work across the stack, from the first interaction to the last deployment check, with an eye for the details that show up once a product is live.</p></div>
+      <div class="about-grid">
+        <article class="about-card" data-build><h3>Education &amp; skills</h3><p>Self-directed study in computer science and interface design.</p><dl class="skills"><div><dt>Languages</dt><dd>TypeScript, Python, Java</dd></div><div><dt>Frameworks</dt><dd>React, Next.js, FastAPI</dd></div><div><dt>Database</dt><dd>Postgres, Redis</dd></div><div><dt>AI</dt><dd>Retrieval, evaluations</dd></div><div><dt>Tools</dt><dd>Git, pnpm, Figma</dd></div></dl></article>
+        <article class="about-card" data-build><h3>Core principles</h3><ul class="principles"><li><svg><use href="#i-check"/></svg>Test what silently breaks.</li><li><svg><use href="#i-bolt"/></svg>Move fast, stay reliable.</li><li><svg><use href="#i-layers"/></svg>Make the next change easy.</li><li><svg><use href="#i-arrow"/></svg>Ship small. Learn early.</li></ul></article>
+        <blockquote class="quote" data-build><p>Make it useful.<br>Make it hold up.<br>Then ship it.</p><footer class="mono">— Alex Morgan</footer></blockquote>
+      </div>
+    </div></section>
+
+    <footer class="contact" id="contact"><div class="wrap">
+      <div class="contact-grid">
+        <div data-build><p class="eyebrow mono">04 / Contact</p><h2>Let's work<br><span>together.</span></h2><p class="muted">Open to collaborations on practical web products and creative tools.</p></div>
+        <ul class="contact-links" data-build>
+          <li><a href="mailto:hello@example.com"><svg><use href="#i-mail"/></svg><span>Email <small>hello@example.com</small></span><svg><use href="#i-out"/></svg></a></li>
+          <li><a href="https://github.com/"><svg><use href="#i-code"/></svg><span>GitHub</span><svg><use href="#i-out"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/"><svg><use href="#i-link"/></svg><span>LinkedIn</span><svg><use href="#i-out"/></svg></a></li>
+          <li><a href="https://x.com/"><svg><use href="#i-x"/></svg><span>X / Twitter</span><svg><use href="#i-out"/></svg></a></li>
+        </ul>
+        <p class="signoff" data-build>Ship it<br>for real.</p>
+      </div>
+      <div class="footer-strip mono"><span>© 2026 / ALEX MORGAN · FICTIONAL PROFILE</span><a href="https://unsplash.com/license">PORTRAIT / UNSPLASH</a><a href="#home">BACK TO TOP ↑</a></div>
+    </div></footer>
+  </main>
+
+  <div class="agents-layer" id="agents" aria-hidden="true"></div>
+  <button class="mini" id="canvas-grid" type="button" aria-label="Show canvas grid" aria-pressed="false" hidden><svg><use href="#i-grid"/></svg></button>
+  <div class="controls mono" id="canvas-controls" role="group" aria-label="Canvas animation controls" hidden>
+    <button id="show-agents" type="button" aria-label="Show agent cursors" aria-pressed="true"><i class="dot"></i> <span>08 AGENTS LIVE</span></button>
+    <button id="toggle-build" type="button" aria-label="Enable construction animations" aria-pressed="true">AGENTS ON</button>
   </div>
-</footer>
-
-<button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas" tabindex="-1">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M4.5 11.5 12 4l7.5 7.5"/></svg>
-</button>
-
-<nav class="dock" id="dock" aria-label="Navigasi bawah">
-  <span class="dock-pill" aria-hidden="true"></span>
-  <a href="#atas" data-target="atas" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></a>
-  <a href="#karya" data-target="karya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Karya</span></a>
-  <a href="#profil" data-target="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profil</span></a>
-  <a href="#kontak" data-target="kontak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Kontak</span></a>
-</nav>
-
-<!-- ============ DETAIL PROYEK ============ -->
-<dialog class="project" id="projectDialog" aria-labelledby="projectTitle">
-  <div class="project-top">
-    <span class="label" id="projectMeta">Proyek</span>
-    <button type="button" class="close-btn" id="closeProject" aria-label="Tutup detail proyek" autofocus>×</button>
-  </div>
-  <div class="project-media"><img id="projectImage" alt=""></div>
-  <div class="project-body">
-    <h3 id="projectTitle"></h3>
-    <p id="projectDesc"></p>
-    <p class="label" id="projectStack"></p>
-  </div>
-  <div class="project-foot">
-    <button type="button" class="round" id="prevProject" aria-label="Proyek sebelumnya">←</button>
-    <a id="projectLink" target="_blank" rel="noopener">Buka proyek ↗</a>
-    <button type="button" class="round" id="nextProject" aria-label="Proyek berikutnya">→</button>
-  </div>
-</dialog>
-
 </body>
 </html>
