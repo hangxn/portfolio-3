@@ -44,10 +44,10 @@
     agentsLayer.hidden = !show;
     const cursorToggle = $('#show-agents');
     cursorToggle.setAttribute('aria-pressed', String(show));
-    $('span', cursorToggle).textContent = show ? '08 AGENTS LIVE' : '00 AGENTS LIVE';
+    $('span', cursorToggle).textContent = show ? '08 KURSOR' : '00 KURSOR';
     const buildToggle = $('#toggle-build');
     buildToggle.setAttribute('aria-pressed', String(canBuild()));
-    buildToggle.textContent = canBuild() ? 'AGENTS ON' : 'AGENTS OFF';
+    buildToggle.textContent = canBuild() ? 'ANIMASI ON' : 'ANIMASI OFF';
     cursorToggle.disabled = buildToggle.disabled = prefersReduced.matches;
     if (show) wake();
   }
@@ -192,39 +192,10 @@
     });
   }
 
-  function setupDemos() {
-    const messages = {
-      signal: { Speed: 'Speed: 12 notes grouped into 3 themes.', Billing: 'Billing: 8 notes grouped into 2 themes.' },
-      pulse: { Deploys: 'Deploys: 6 green releases in the last 24 hours.', Incidents: 'Incidents: 1 resolved incident needs a postmortem.' },
-      forma: { Flame: 'Flame token applied to the primary action.', Mint: 'Mint token applied to the success state.' },
-      launch: { 'Check release': '✓ Metadata · ✓ Tests · ✓ Changelog — ready to ship.' }
-    };
-    function openPreview() {
-      const panel = $$('.previews details').find(detail => `#${detail.id}` === location.hash);
-      if (panel) panel.open = true;
-    }
-    // Open before the browser computes the anchor scroll position.
-    $$('.card footer a').forEach(link => link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      $(link.hash).open = true;
-    }));
-    addEventListener('hashchange', openPreview);
-    openPreview();
-    $$('.demo-controls button').forEach(button => button.addEventListener('click', () => {
-      const type = button.dataset.demo;
-      const details = button.closest('details');
-      const output = $('output', details);
-      $$('button', details).forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      output.textContent = messages[type][button.dataset.value];
-      if (type === 'forma') details.style.setProperty('--demo-accent', button.dataset.value === 'Mint' ? '#56e0c0' : 'var(--orange)');
-    }));
-  }
-
   createAgents();
   setupReveal();
   setupNav();
   setupCanvasControls();
-  setupDemos();
   syncControls();
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) clearConstruction();
